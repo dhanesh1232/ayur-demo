@@ -1,0 +1,590 @@
+<!doctype html>
+<html lang="en" class="scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>KashurVeda - The Himalayan Sanctum</title>
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Outfit:wght@200;300;400;500&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              primary: "#0F2C28", // Deep Forest
+              secondary: "#C8A97E", // Muted Gold/Sand
+              accent: "#F2F0E9", // Warm Off-White
+              surface: "#FFFFFF",
+              dark: "#0A1F1C",
+            },
+            fontFamily: {
+              sans: ["Outfit", "sans-serif"],
+              serif: ["Playfair Display", "serif"],
+            },
+            backgroundImage: {
+              "hero-gradient":
+                "linear-gradient(to bottom, rgba(15,44,40,0.3), rgba(15,44,40,0.8))",
+            },
+            boxShadow: {
+              glass: "0 8px 32px 0 rgba(0, 0, 0, 0.1)",
+              hover: "0 20px 40px -5px rgba(0, 0, 0, 0.1)",
+            },
+          },
+        },
+      };
+    </script>
+
+    <!-- Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+      .reveal {
+        opacity: 0;
+        transform: translateY(30px);
+        transition: all 1s cubic-bezier(0.16, 1, 0.3, 1);
+      }
+      .reveal.active {
+        opacity: 1;
+        transform: translateY(0);
+      }
+      .parallax-bg {
+        background-attachment: fixed;
+        background-position: center;
+        background-repeat: no-repeat;
+        background-size: cover;
+      }
+      .glass-panel {
+        background: rgba(255, 255, 255, 0.7);
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+        border: 1px solid rgba(255, 255, 255, 0.3);
+      }
+      .glass-nav {
+        background: rgba(255, 255, 255, 0.85);
+        backdrop-filter: blur(16px);
+        -webkit-backdrop-filter: blur(16px);
+        border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+      }
+    </style>
+  </head>
+  <body
+    class="font-sans text-primary bg-accent antialiased selection:bg-secondary selection:text-white"
+  >
+    <!-- Premium Navigation -->
+    <nav
+      id="navbar"
+      class="fixed w-full z-50 transition-all duration-500 py-6 px-6 lg:px-12 flex justify-between items-center glass-nav"
+    >
+      <a href="index.html" class="flex items-center gap-4 group">
+        <span
+          class="font-serif text-2xl tracking-wider text-primary group-hover:text-secondary transition-colors duration-300"
+          >KashurVeda</span
+        >
+      </a>
+
+      <div class="hidden md:flex items-center gap-10">
+        <a
+          href="index.html"
+          class="text-xs uppercase tracking-[0.2em] text-primary hover:text-secondary transition-colors relative after:content-[''] after:absolute after:-bottom-2 after:left-0 after:w-0 after:h-[1px] after:bg-secondary after:transition-all hover:after:w-full"
+          >Home</a
+        >
+        <a
+          href="about.html"
+          class="text-xs uppercase tracking-[0.2em] text-primary/60 hover:text-secondary transition-colors relative after:content-[''] after:absolute after:-bottom-2 after:left-0 after:w-0 after:h-[1px] after:bg-secondary after:transition-all hover:after:w-full"
+          >About</a
+        >
+        <a
+          href="contact.html"
+          class="text-xs uppercase tracking-[0.2em] text-primary/60 hover:text-secondary transition-colors relative after:content-[''] after:absolute after:-bottom-2 after:left-0 after:w-0 after:h-[1px] after:bg-secondary after:transition-all hover:after:w-full"
+          >Contact</a
+        >
+
+        <a
+          href="contact.html"
+          class="px-8 py-3 bg-primary text-white text-xs uppercase tracking-widest hover:bg-secondary transition-all duration-500 shadow-lg hover:shadow-secondary/30"
+          >Book Now</a
+        >
+      </div>
+
+      <button id="mobile-menu-btn" class="md:hidden text-primary relative z-50 w-8 h-8 flex items-center justify-center"></button>
+    </nav>
+
+    <!-- Mobile Menu Overlay -->
+    <div id="mobile-menu" class="fixed inset-0 z-40 bg-white/95 backdrop-blur-xl transform translate-x-full transition-transform duration-500 md:hidden flex flex-col justify-center items-center gap-8 hidden">
+        <a href="index.html" class="text-2xl font-serif text-primary hover:text-secondary transition-colors">Home</a>
+        <a href="about.html" class="text-2xl font-serif text-primary hover:text-secondary transition-colors">About</a>
+        <a href="contact.html" class="text-2xl font-serif text-primary hover:text-secondary transition-colors">Contact</a>
+        <a href="contact.html" class="px-10 py-4 bg-primary text-white text-sm uppercase tracking-widest hover:bg-secondary transition-all shadow-xl">Book Now</a>
+    </div>
+
+    <!-- Parallax Hero -->
+    <header
+      class="relative h-[95vh] flex items-center justify-center overflow-hidden parallax-bg"
+      style="background-image: url(&quot;blog_detail_yoga.png&quot;)"
+    >
+      <div
+        class="absolute inset-0 bg-gradient-to-b from-primary/30 to-primary/60"
+      ></div>
+
+      <div class="relative z-10 text-center px-6 max-w-5xl mx-auto mt-20">
+        <div
+          class="inline-block border border-white/30 px-6 py-2 rounded-full mb-8 backdrop-blur-sm reveal delay-100"
+        >
+          <span class="text-white text-xs uppercase tracking-[0.3em]"
+            >The Himalayan Sanctum</span
+          >
+        </div>
+        <h1
+          class="font-serif text-6xl md:text-8xl lg:text-9xl text-white font-medium mb-8 leading-[0.9] reveal delay-200"
+        >
+          Return to <br /><span class="italic text-secondary">Stillness.</span>
+        </h1>
+        <p
+          class="text-lg md:text-xl text-white/80 font-light max-w-2xl mx-auto mb-12 leading-relaxed reveal delay-300"
+        >
+          Ancient Ayurvedic wisdom. Modern minimal luxury. <br />Curated by Dr.
+          Rafia Hassan in the heart of Kashmir.
+        </p>
+        <div
+          class="reveal delay-500 flex flex-col md:flex-row gap-6 justify-center items-center"
+        >
+          <a
+            href="#experience"
+            class="px-10 py-4 bg-white text-primary text-xs uppercase tracking-widest hover:bg-secondary hover:text-white transition-all duration-500 min-w-[200px]"
+            >Explore Rituals</a
+          >
+          <a
+            href="about.html"
+            class="px-10 py-4 border border-white/30 text-white text-xs uppercase tracking-widest hover:bg-white hover:text-primary transition-all duration-500 backdrop-blur-sm min-w-[200px]"
+            >Our Story</a
+          >
+        </div>
+      </div>
+
+      <div
+        class="absolute bottom-12 left-1/2 -translate-x-1/2 animate-bounce text-white/50"
+      >
+        <i data-lucide="arrow-down" class="w-6 h-6"></i>
+      </div>
+    </header>
+
+    <!-- Introductory Statement -->
+    <section class="py-32 px-6 md:px-12 bg-accent">
+      <div class="max-w-4xl mx-auto text-center reveal">
+        <span class="text-secondary text-5xl mb-6 block font-serif">"</span>
+        <p
+          class="font-serif text-3xl md:text-5xl text-primary leading-tight font-light italic"
+        >
+          Healing is not about fixing. It is about remembering who you are
+          beneath the noise of the world.
+        </p>
+        <div class="mt-12 w-24 h-[1px] bg-secondary mx-auto"></div>
+      </div>
+    </section>
+
+    <!-- Glass Cards Experience -->
+    <section
+      id="experience"
+      class="py-32 px-6 md:px-12 relative overflow-hidden bg-white"
+    >
+      <!-- Botanical Background Element -->
+      <div
+        class="absolute top-0 right-0 w-[500px] h-[500px] bg-secondary/5 rounded-full blur-[100px] -translate-y-1/2 translate-x-1/2"
+      ></div>
+
+      <div class="max-w-7xl mx-auto">
+        <div
+          class="flex flex-col md:flex-row justify-between items-end mb-20 reveal"
+        >
+          <div>
+            <span
+              class="text-secondary text-xs uppercase tracking-[0.2em] block mb-4"
+              >Our Methodology</span
+            >
+            <h2 class="font-serif text-5xl text-primary">Curated Offerings</h2>
+          </div>
+          <a
+            href="services.html"
+            class="hidden md:block text-xs uppercase tracking-widest text-primary border-b border-primary pb-1 hover:text-secondary hover:border-secondary transition-all"
+            >View All Therapies</a
+          >
+        </div>
+
+        <div class="grid md:grid-cols-3 gap-8">
+          <!-- Card 1 -->
+          <div
+            class="group relative h-[500px] overflow-hidden cursor-pointer reveal"
+          >
+            <img
+              src="blog_detail_massage.png"
+              alt="Abhyanga"
+              class="absolute inset-0 w-full h-full object-cover transition-transform duration-1000 group-hover:scale-110"
+            />
+            <div
+              class="absolute inset-0 bg-black/20 group-hover:bg-black/40 transition-colors duration-500"
+            ></div>
+            <div
+              class="absolute inset-0 flex flex-col justify-end p-10 text-white"
+            >
+              <span class="text-xs uppercase tracking-widest mb-3 opacity-80"
+                >Bodywork</span
+              >
+              <h3 class="font-serif text-3xl mb-4 italic">Abhyanga</h3>
+              <p
+                class="text-sm font-light opacity-0 group-hover:opacity-100 transform translate-y-4 group-hover:translate-y-0 transition-all duration-500 leading-relaxed text-white/90"
+              >
+                Rhythmic full-body massage with warm herbal oils to liquify
+                toxins and restore nervous system balance.
+              </p>
+            </div>
+          </div>
+
+          <!-- Card 2 -->
+          <div
+            class="group relative h-[500px] overflow-hidden cursor-pointer reveal delay-100"
+          >
+            <img
+              src="https://images.unsplash.com/photo-1515377905703-c4788e51af15?auto=format&fit=crop&q=80&w=800"
+              alt="Consultation"
+              class="absolute inset-0 w-full h-full object-cover transition-transform duration-1000 group-hover:scale-110"
+            />
+            <div
+              class="absolute inset-0 bg-black/20 group-hover:bg-black/40 transition-colors duration-500"
+            ></div>
+            <div
+              class="absolute inset-0 flex flex-col justify-end p-10 text-white"
+            >
+              <span class="text-xs uppercase tracking-widest mb-3 opacity-80"
+                >Diagnosis</span
+              >
+              <h3 class="font-serif text-3xl mb-4 italic">Nadi Pariksha</h3>
+              <p
+                class="text-sm font-light opacity-0 group-hover:opacity-100 transform translate-y-4 group-hover:translate-y-0 transition-all duration-500 leading-relaxed text-white/90"
+              >
+                Pulse diagnosis to detect deep-seated imbalances before they
+                manifest as physical symptoms.
+              </p>
+            </div>
+          </div>
+
+          <!-- Card 3 -->
+          <div
+            class="group relative h-[500px] overflow-hidden cursor-pointer reveal delay-200"
+          >
+            <img
+              src="blog_banner_herbs.png"
+              alt="Herbs"
+              class="absolute inset-0 w-full h-full object-cover transition-transform duration-1000 group-hover:scale-110"
+            />
+            <div
+              class="absolute inset-0 bg-black/20 group-hover:bg-black/40 transition-colors duration-500"
+            ></div>
+            <div
+              class="absolute inset-0 flex flex-col justify-end p-10 text-white"
+            >
+              <span class="text-xs uppercase tracking-widest mb-3 opacity-80"
+                >Pharmacy</span
+              >
+              <h3 class="font-serif text-3xl mb-4 italic">Wildcrafted Herbs</h3>
+              <p
+                class="text-sm font-light opacity-0 group-hover:opacity-100 transform translate-y-4 group-hover:translate-y-0 transition-all duration-500 leading-relaxed text-white/90"
+              >
+                Medicines prepared from potent flora harvested from the
+                high-altitude meadows of Kashmir.
+              </p>
+            </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Meet the Healer -->
+    <section class="py-32 px-6 md:px-12 bg-accent relative">
+        <div class="max-w-6xl mx-auto grid md:grid-cols-2 gap-20 items-center">
+             <div class="relative reveal">
+                <div class="absolute -top-6 -left-6 w-full h-full border border-secondary"></div>
+                <img src="dr_rafia.png" alt="Dr. Rafia Hassan" class="w-full relative z-10 shadow-2xl grayscale hover:grayscale-0 transition-all duration-1000 object-cover aspect-[4/5]">
+            </div>
+            <div class="reveal delay-200">
+                <span class="text-secondary text-xs uppercase tracking-[0.2em] block mb-6">The Founder</span>
+                <h2 class="font-serif text-5xl text-primary mb-8 leading-tight">Guided by <br><span class="italic text-secondary">Lineage.</span></h2>
+                <p class="text-lg font-light text-primary/70 mb-8 leading-loose">
+                    "Ayurveda is not just a medical system; it is a way of remembering our connection to the cosmos. My practice is dedicated to helping you find that memory within yourself."
+                </p>
+                <div class="space-y-4 mb-10">
+                    <div class="flex items-center gap-4">
+                        <span class="w-12 h-[1px] bg-secondary"></span>
+                        <span class="text-sm uppercase tracking-widest text-primary">BAMS, MD (Ayurveda)</span>
+                    </div>
+                     <div class="flex items-center gap-4">
+                        <span class="w-12 h-[1px] bg-secondary"></span>
+                        <span class="text-sm uppercase tracking-widest text-primary">15+ Years Clinical Experience</span>
+                    </div>
+                </div>
+                <a href="about.html" class="px-8 py-3 bg-primary text-white text-xs uppercase tracking-widest hover:bg-secondary transition-all shadow-lg">Read Her Story</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section class="py-32 px-6 md:px-12 bg-white">
+        <div class="max-w-7xl mx-auto">
+             <div class="text-center mb-20 reveal">
+                <span class="text-secondary text-xs uppercase tracking-[0.2em] block mb-4">Voices of Healing</span>
+                <h2 class="font-serif text-5xl text-primary">Patient Stories</h2>
+            </div>
+            
+            <div class="grid md:grid-cols-3 gap-12">
+                <div class="p-10 bg-accent/30 border border-secondary/10 hover:border-secondary/30 transition-all duration-500 reveal">
+                    <div class="flex text-secondary mb-6"><i data-lucide="quote" class="w-8 h-8 fill-current opacity-20"></i></div>
+                    <p class="font-serif text-xl italic text-primary/80 mb-8 leading-relaxed">
+                        "I came to KashurVeda feeling broken. I left feeling whole. Dr. Rafia sees you in a way no other doctor ever has."
+                    </p>
+                    <div class="flex items-center gap-4">
+                        <div class="w-10 h-10 bg-secondary/20 rounded-full flex items-center justify-center text-primary font-serif">S</div>
+                        <div>
+                            <span class="block text-xs font-bold uppercase tracking-widest text-primary">Sarah J.</span>
+                             <span class="block text-[10px] uppercase tracking-widest text-secondary">London, UK</span>
+                        </div>
+                    </div>
+                </div>
+
+                 <div class="p-10 bg-accent/30 border border-secondary/10 hover:border-secondary/30 transition-all duration-500 reveal delay-100">
+                    <div class="flex text-secondary mb-6"><i data-lucide="quote" class="w-8 h-8 fill-current opacity-20"></i></div>
+                    <p class="font-serif text-xl italic text-primary/80 mb-8 leading-relaxed">
+                        "The Panchakarma treatment here is transformative. It's not just a detox for the body, but for the soul."
+                    </p>
+                    <div class="flex items-center gap-4">
+                        <div class="w-10 h-10 bg-secondary/20 rounded-full flex items-center justify-center text-primary font-serif">R</div>
+                        <div>
+                            <span class="block text-xs font-bold uppercase tracking-widest text-primary">Rahul M.</span>
+                             <span class="block text-[10px] uppercase tracking-widest text-secondary">Mumbai, India</span>
+                        </div>
+                    </div>
+                </div>
+
+                 <div class="p-10 bg-accent/30 border border-secondary/10 hover:border-secondary/30 transition-all duration-500 reveal delay-200">
+                    <div class="flex text-secondary mb-6"><i data-lucide="quote" class="w-8 h-8 fill-current opacity-20"></i></div>
+                    <p class="font-serif text-xl italic text-primary/80 mb-8 leading-relaxed">
+                        "Authentic, pure, and deeply caring. The wildcrafted herbs make a noticeable difference compared to commercial products."
+                    </p>
+                    <div class="flex items-center gap-4">
+                        <div class="w-10 h-10 bg-secondary/20 rounded-full flex items-center justify-center text-primary font-serif">E</div>
+                        <div>
+                            <span class="block text-xs font-bold uppercase tracking-widest text-primary">Elena K.</span>
+                             <span class="block text-[10px] uppercase tracking-widest text-secondary">Berlin, Germany</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ Accordion -->
+    <section class="py-32 px-6 md:px-12 bg-primary text-white relative">
+         <div class="max-w-3xl mx-auto relative z-10">
+            <div class="text-center mb-16 reveal">
+                <span class="text-secondary text-xs uppercase tracking-[0.2em] block mb-4">Common Questions</span>
+                <h2 class="font-serif text-4xl mb-4">Ayurvedic Wisdom</h2>
+            </div>
+            
+            <div class="space-y-6 reveal delay-200">
+                <div class="border-b border-white/10 pb-6 group cursor-pointer">
+                    <details class="group">
+                        <summary class="list-none flex justify-between items-center text-xl font-serif tracking-wide cursor-pointer text-white/90 group-hover:text-secondary transition-colors">
+                            <span>How do I know my Dosha?</span>
+                            <span class="text-secondary">+</span>
+                        </summary>
+                        <p class="mt-4 text-white/60 font-light leading-relaxed">
+                            Your Dosha (Vata, Pitta, Kapha) is your unique energetic constitution. While online quizzes give a hint, a Pulse Diagnosis (Nadi Pariksha) by an Ayurvedic physician is the most accurate way to determine your current state (Vikruti) and birth constitution (Prakriti).
+                        </p>
+                    </details>
+                </div>
+                 <div class="border-b border-white/10 pb-6 group cursor-pointer">
+                    <details class="group">
+                        <summary class="list-none flex justify-between items-center text-xl font-serif tracking-wide cursor-pointer text-white/90 group-hover:text-secondary transition-colors">
+                            <span>Is Panchakarma suitable for everyone?</span>
+                            <span class="text-secondary">+</span>
+                        </summary>
+                        <p class="mt-4 text-white/60 font-light leading-relaxed">
+                            Panchakarma is a deep cleansing process. It is generally safe but must be customized. We do not recommend it for pregnant women, the very elderly, or those with acute fever. A consultation is required to tailor the protocol to your strength.
+                        </p>
+                    </details>
+                </div>
+                 <div class="border-b border-white/10 pb-6 group cursor-pointer">
+                    <details class="group">
+                        <summary class="list-none flex justify-between items-center text-xl font-serif tracking-wide cursor-pointer text-white/90 group-hover:text-secondary transition-colors">
+                            <span>Can I continue my regular medicines?</span>
+                            <span class="text-secondary">+</span>
+                        </summary>
+                        <p class="mt-4 text-white/60 font-light leading-relaxed">
+                            Yes. Ayurveda can work integratively. We never advise stopping your prescribed medication abruptly. We work to support your body's healing capacity, which may eventually reduce your dependency on other drugs under medical supervision.
+                        </p>
+                    </details>
+                </div>
+            </div>
+         </div>
+    </section>
+
+    <!-- Editorial Section -->
+    <section
+      class="py-32 px-6 md:px-12 bg-primary text-white relative overflow-hidden"
+    >
+      <div
+        class="absolute inset-0 opacity-10 bg-[url('https://www.transparenttextures.com/patterns/cubes.png')]"
+      ></div>
+      <div
+        class="max-w-7xl mx-auto grid lg:grid-cols-2 gap-20 items-center relative z-10"
+      >
+        <div class="reveal">
+          <span
+            class="text-secondary text-xs uppercase tracking-[0.2em] block mb-6"
+            >From The Journal</span
+          >
+          <h2 class="font-serif text-5xl md:text-6xl mb-8 leading-tight">
+            Seasonal <span class="italic text-secondary">Rhythms.</span>
+          </h2>
+          <p class="text-lg font-light text-white/70 mb-12 leading-loose">
+            Ayurveda teaches us that we are not separate from nature. As the
+            seasons change, so too must our daily rituals. Discover our guide to
+            Ritucharya.
+          </p>
+          <a
+            href="blog-details.html"
+            class="inline-flex items-center gap-3 text-xs uppercase tracking-widest text-white border-b border-secondary pb-2 hover:text-secondary transition-colors"
+          >
+            Read Article <i data-lucide="arrow-right" class="w-4 h-4"></i>
+          </a>
+        </div>
+        <div class="relative reveal delay-200">
+          <div
+            class="absolute -top-10 -left-10 w-full h-full border border-white/20"
+          ></div>
+          <img
+            src="blog_banner_herbs.png"
+            alt="Herbs"
+            class="w-full relative z-10 shadow-2xl grayscale hover:grayscale-0 transition-all duration-1000"
+          />
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer
+      class="bg-dark text-white pt-32 pb-12 px-6 md:px-12 border-t border-white/5"
+    >
+      <div class="max-w-7xl mx-auto grid md:grid-cols-12 gap-12 mb-20">
+        <div class="md:col-span-4">
+          <a href="#" class="font-serif text-3xl tracking-wider block mb-8"
+            >KashurVeda</a
+          >
+          <p class="text-white/40 text-sm leading-loose max-w-xs">
+            A sanctuary for the soul in the Himalayas. Restoring balance through
+            the timeless science of life.
+          </p>
+        </div>
+
+        <div class="md:col-span-2 md:col-start-7">
+          <h4
+            class="text-xs font-bold uppercase tracking-widest text-secondary mb-8"
+          >
+            Explore
+          </h4>
+          <ul class="space-y-4 text-sm text-white/60">
+            <li>
+              <a href="#" class="hover:text-white transition-colors"
+                >Our Story</a
+              >
+            </li>
+            <li>
+              <a href="#" class="hover:text-white transition-colors"
+                >Treatments</a
+              >
+            </li>
+            <li>
+              <a href="#" class="hover:text-white transition-colors"
+                >Retreats</a
+              >
+            </li>
+            <li>
+              <a href="#" class="hover:text-white transition-colors">Journal</a>
+            </li>
+          </ul>
+        </div>
+
+        <div class="md:col-span-2">
+          <h4
+            class="text-xs font-bold uppercase tracking-widest text-secondary mb-8"
+          >
+            Visit
+          </h4>
+          <ul class="space-y-4 text-sm text-white/60">
+            <li>Main Boulevard</li>
+            <li>Anantnag, Kashmir 192101</li>
+            <li>+91 123 456 7890</li>
+            <li>info@kashurveda.com</li>
+          </ul>
+        </div>
+
+        <div class="md:col-span-2">
+          <h4
+            class="text-xs font-bold uppercase tracking-widest text-secondary mb-8"
+          >
+            Social
+          </h4>
+          <div class="flex gap-4">
+            <a
+              href="#"
+              class="w-10 h-10 rounded-full border border-white/20 flex items-center justify-center hover:bg-white hover:text-primary transition-all"
+              ><i data-lucide="instagram" class="w-4 h-4"></i
+            ></a>
+            <a
+              href="#"
+              class="w-10 h-10 rounded-full border border-white/20 flex items-center justify-center hover:bg-white hover:text-primary transition-all"
+              ><i data-lucide="facebook" class="w-4 h-4"></i
+            ></a>
+          </div>
+        </div>
+      </div>
+
+      <div
+        class="max-w-7xl mx-auto pt-8 border-t border-white/5 flex flex-col md:flex-row justify-between items-center text-xs text-white/30 uppercase tracking-widest"
+      >
+        <p>&copy; 2026 KashurVeda Sanctum.</p>
+        <div class="flex gap-8 mt-4 md:mt-0">
+          <a href="#" class="hover:text-white">Privacy Policy</a>
+          <a href="#" class="hover:text-white">Terms of Service</a>
+        </div>
+      </div>
+    </footer>
+
+    <script src="main.js"></script>
+    <script>
+      lucide.createIcons();
+
+      // Scroll Reveal
+      document.addEventListener("DOMContentLoaded", () => {
+        const observer = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                entry.target.classList.add("active");
+              }
+            });
+          },
+          { threshold: 0.1 },
+        );
+        document
+          .querySelectorAll(".reveal")
+          .forEach((el) => observer.observe(el));
+      });
+    </script>
+  </body>
+</html>

@@ -1,0 +1,320 @@
+<!doctype html>
+<html lang="en" class="scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>The Journal - KashurVeda</title>
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Outfit:wght@200;300;400;500&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              primary: "#0F2C28", // Deep Forest
+              secondary: "#C8A97E", // Muted Gold/Sand
+              accent: "#F2F0E9", // Warm Off-White
+              surface: "#FFFFFF",
+              dark: "#0A1F1C",
+            },
+            fontFamily: {
+              sans: ["Outfit", "sans-serif"],
+              serif: ["Playfair Display", "serif"],
+            },
+          },
+        },
+      };
+    </script>
+
+    <!-- Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+      .reveal {
+        opacity: 0;
+        transform: translateY(30px);
+        transition: all 1s cubic-bezier(0.16, 1, 0.3, 1);
+      }
+      .reveal.active {
+        opacity: 1;
+        transform: translateY(0);
+      }
+      .glass-nav {
+        background: rgba(255, 255, 255, 0.85);
+        backdrop-filter: blur(16px);
+        -webkit-backdrop-filter: blur(16px);
+        border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+      }
+    </style>
+  </head>
+  <body class="font-sans text-primary bg-surface antialiased">
+    <!-- Premium Navigation -->
+    <nav
+      id="navbar"
+      class="fixed w-full z-50 transition-all duration-500 py-6 px-6 lg:px-12 flex justify-between items-center glass-nav"
+    >
+      <a href="index.html" class="flex items-center gap-4 group">
+        <span
+          class="font-serif text-2xl tracking-wider text-primary group-hover:text-secondary transition-colors duration-300"
+          >KashurVeda</span
+        >
+      </a>
+
+      <div class="hidden md:flex items-center gap-10">
+        <a
+          href="index.html"
+          class="text-xs uppercase tracking-[0.2em] text-primary/60 hover:text-secondary transition-colors relative after:content-[''] after:absolute after:-bottom-2 after:left-0 after:w-0 after:h-[1px] after:bg-secondary after:transition-all hover:after:w-full"
+          >Home</a
+        >
+        <a
+          href="about.html"
+          class="text-xs uppercase tracking-[0.2em] text-primary/60 hover:text-secondary transition-colors relative after:content-[''] after:absolute after:-bottom-2 after:left-0 after:w-0 after:h-[1px] after:bg-secondary after:transition-all hover:after:w-full"
+          >About</a
+        >
+        <a
+          href="contact.html"
+          class="text-xs uppercase tracking-[0.2em] text-primary/60 hover:text-secondary transition-colors relative after:content-[''] after:absolute after:-bottom-2 after:left-0 after:w-0 after:h-[1px] after:bg-secondary after:transition-all hover:after:w-full"
+          >Contact</a
+        >
+
+        <a
+          href="contact.html"
+          class="px-8 py-3 bg-primary text-white text-xs uppercase tracking-widest hover:bg-secondary transition-all duration-500 shadow-lg hover:shadow-secondary/30"
+          >Book Now</a
+        >
+      </div>
+
+      <button
+        id="mobile-menu-btn"
+        class="md:hidden text-primary relative z-50 w-8 h-8 flex items-center justify-center"
+      ></button>
+    </nav>
+
+    <!-- Mobile Menu Overlay -->
+    <div
+      id="mobile-menu"
+      class="fixed inset-0 z-40 bg-white/95 backdrop-blur-xl transform translate-x-full transition-transform duration-500 md:hidden flex flex-col justify-center items-center gap-8 hidden"
+    >
+      <a
+        href="index.html"
+        class="text-2xl font-serif text-primary hover:text-secondary transition-colors"
+        >Home</a
+      >
+      <a
+        href="about.html"
+        class="text-2xl font-serif text-primary hover:text-secondary transition-colors"
+        >About</a
+      >
+      <a
+        href="contact.html"
+        class="text-2xl font-serif text-primary hover:text-secondary transition-colors"
+        >Contact</a
+      >
+      <a
+        href="contact.html"
+        class="px-10 py-4 bg-primary text-white text-sm uppercase tracking-widest hover:bg-secondary transition-all shadow-xl"
+        >Book Now</a
+      >
+    </div>
+
+    <!-- Article Header -->
+    <header class="pt-48 pb-20 px-6 md:px-12 text-center bg-accent">
+      <div class="max-w-4xl mx-auto reveal">
+        <span
+          class="text-secondary text-xs uppercase tracking-[0.3em] mb-8 block"
+          >Wellness Journal</span
+        >
+        <h1
+          class="font-serif text-5xl md:text-7xl text-primary mb-8 leading-[1.1]"
+        >
+          Seasonal Routines for Balance:<br /><span
+            class="italic text-secondary"
+            >The Art of Ritucharya</span
+          >
+        </h1>
+        <div
+          class="flex items-center justify-center gap-6 text-sm text-primary/60 font-medium tracking-wide"
+        >
+          <span>October 24, 2026</span>
+          <span class="w-1 h-1 bg-secondary rounded-full"></span>
+          <span>By Dr. Rafia Hassan</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- Parallax Featured Image -->
+    <div
+      class="w-full h-[70vh] overflow-hidden reveal bg-fixed bg-center bg-cover"
+      style="background-image: url(&quot;blog_banner_herbs.png&quot;)"
+    >
+      <div class="w-full h-full bg-black/10"></div>
+    </div>
+
+    <!-- Article Content -->
+    <article class="py-32 px-6 md:px-12">
+      <div
+        class="max-w-3xl mx-auto font-light text-xl leading-relaxed text-primary/80 space-y-12 reveal"
+      >
+        <p
+          class="first-letter:text-7xl first-letter:font-serif first-letter:text-primary first-letter:float-left first-letter:mr-6 first-letter:mt-[-12px] leading-loose"
+        >
+          In Ayurveda, health is not a static destination but a dynamic
+          equilibrium. As the seasons shift, so too do the elements within us.
+          This dance of change is known as <em>Ritucharya</em>—the seasonal
+          regimen.
+        </p>
+        <p>
+          As we transition into the cooler months of autumn (Sharad Ritu), the
+          Vata dosha naturally accumulates. The air becomes crisp, dry, and
+          mobile—qualities that can disturb our nervous system and digestion if
+          left unchecked.
+        </p>
+
+        <h3 class="font-serif text-4xl text-primary mt-16 mb-8 italic">
+          Grounding the Wind
+        </h3>
+        <p>
+          To counter the mobile, cold nature of Vata, we must invite warmth and
+          stability into our lives. This begins with the food we eat. Shift away
+          from raw salads and cold smoothies. Instead, embrace:
+        </p>
+        <ul class="space-y-4 border-l border-secondary pl-8 py-4">
+          <li class="pl-2">Root vegetables like sweet potatoes and carrots.</li>
+          <li class="pl-2">
+            Warm, spiced stews tailored with ginger and cumin.
+          </li>
+          <li class="pl-2">
+            Golden milk (Turmeric Latte) before bed to soothe the nerves.
+          </li>
+        </ul>
+
+        <div class="my-20 -mx-6 md:-mx-12 lg:-mx-32 relative group">
+          <div
+            class="absolute inset-0 bg-primary/20 group-hover:bg-transparent transition-colors duration-500"
+          ></div>
+          <img
+            src="blog_detail_massage.png"
+            alt="Abhyanga Therapy"
+            class="w-full h-[600px] object-cover shadow-2xl"
+          />
+          <p
+            class="text-center text-xs text-secondary mt-6 uppercase tracking-widest"
+          >
+            Fig 1. Abhyanga: The practice of self-massage.
+          </p>
+        </div>
+
+        <h3 class="font-serif text-4xl text-primary mt-16 mb-8 italic">
+          The Ritual of Oil
+        </h3>
+        <p>
+          Perhaps the most profound tool for pacifying Vata is
+          <em>Abhyanga</em>. The application of warm sesame oil to the body
+          creates a protective shield, nourishing the skin and calming the
+          erratic energy of the mind. It is a gesture of self-love that tells
+          the body: <em>"You are safe. You are held."</em>
+        </p>
+
+        <blockquote
+          class="text-4xl font-serif text-secondary text-center leading-tight my-20 px-8"
+        >
+          "We do not heal in a hurry. We heal in rhythm with nature."
+        </blockquote>
+      </div>
+    </article>
+
+    <!-- Footer -->
+    <footer
+      class="bg-dark text-white pt-32 pb-12 px-6 md:px-12 border-t border-white/5"
+    >
+      <div class="max-w-7xl mx-auto grid md:grid-cols-12 gap-12 mb-20">
+        <div class="md:col-span-4">
+          <a href="#" class="font-serif text-3xl tracking-wider block mb-8"
+            >KashurVeda</a
+          >
+          <p class="text-white/40 text-sm leading-loose max-w-xs">
+            A sanctuary for the soul in the Himalayas. Restoring balance through
+            the timeless science of life.
+          </p>
+        </div>
+        <div class="md:col-span-2 md:col-start-7">
+          <h4
+            class="text-xs font-bold uppercase tracking-widest text-secondary mb-8"
+          >
+            Explore
+          </h4>
+          <ul class="space-y-4 text-sm text-white/60">
+            <li>
+              <a href="#" class="hover:text-white transition-colors"
+                >Our Story</a
+              >
+            </li>
+            <li>
+              <a href="#" class="hover:text-white transition-colors"
+                >Treatments</a
+              >
+            </li>
+            <li>
+              <a href="#" class="hover:text-white transition-colors"
+                >Retreats</a
+              >
+            </li>
+          </ul>
+        </div>
+        <div class="md:col-span-2">
+          <h4
+            class="text-xs font-bold uppercase tracking-widest text-secondary mb-8"
+          >
+            Social
+          </h4>
+          <div class="flex gap-4">
+            <a
+              href="#"
+              class="w-10 h-10 rounded-full border border-white/20 flex items-center justify-center hover:bg-white hover:text-primary transition-all"
+              ><i data-lucide="instagram" class="w-4 h-4"></i
+            ></a>
+            <a
+              href="#"
+              class="w-10 h-10 rounded-full border border-white/20 flex items-center justify-center hover:bg-white hover:text-primary transition-all"
+              ><i data-lucide="facebook" class="w-4 h-4"></i
+            ></a>
+          </div>
+        </div>
+      </div>
+
+      <div
+        class="max-w-7xl mx-auto pt-8 border-t border-white/5 flex flex-col md:flex-row justify-between items-center text-xs text-white/30 uppercase tracking-widest"
+      >
+        <p>&copy; 2026 KashurVeda Sanctum.</p>
+      </div>
+    </footer>
+
+    <script src="main.js"></script>
+    <script>
+      lucide.createIcons();
+      document.addEventListener("DOMContentLoaded", () => {
+        const observer = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                entry.target.classList.add("active");
+              }
+            });
+          },
+          { threshold: 0.1 },
+        );
+        document
+          .querySelectorAll(".reveal")
+          .forEach((el) => observer.observe(el));
+      });
+    </script>
+  </body>
+</html>

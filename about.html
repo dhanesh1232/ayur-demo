@@ -1,0 +1,257 @@
+<!doctype html>
+<html lang="en" class="scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Our Story - KashurVeda</title>
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Outfit:wght@200;300;400;500&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              primary: "#0F2C28",
+              secondary: "#C8A97E",
+              accent: "#F2F0E9",
+              surface: "#FFFFFF",
+              dark: "#0A1F1C",
+            },
+            fontFamily: {
+              sans: ["Outfit", "sans-serif"],
+              serif: ["Playfair Display", "serif"],
+            },
+          },
+        },
+      };
+    </script>
+
+    <!-- Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+      .reveal {
+        opacity: 0;
+        transform: translateY(30px);
+        transition: all 1s cubic-bezier(0.16, 1, 0.3, 1);
+      }
+      .reveal.active {
+        opacity: 1;
+        transform: translateY(0);
+      }
+      .glass-nav {
+        background: rgba(255, 255, 255, 0.85);
+        backdrop-filter: blur(16px);
+        -webkit-backdrop-filter: blur(16px);
+        border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+      }
+    </style>
+  </head>
+  <body class="font-sans text-primary bg-accent antialiased">
+    <!-- Premium Navigation -->
+    <nav
+      id="navbar"
+      class="fixed w-full z-50 transition-all duration-500 py-6 px-6 lg:px-12 flex justify-between items-center glass-nav"
+    >
+      <a href="index.html" class="flex items-center gap-4 group">
+        <span
+          class="font-serif text-2xl tracking-wider text-primary group-hover:text-secondary transition-colors duration-300"
+          >KashurVeda</span
+        >
+      </a>
+
+      <div class="hidden md:flex items-center gap-10">
+        <a
+          href="index.html"
+          class="text-xs uppercase tracking-[0.2em] text-primary/60 hover:text-secondary transition-colors relative after:content-[''] after:absolute after:-bottom-2 after:left-0 after:w-0 after:h-[1px] after:bg-secondary after:transition-all hover:after:w-full"
+          >Home</a
+        >
+        <a
+          href="about.html"
+          class="text-xs uppercase tracking-[0.2em] text-primary hover:text-secondary transition-colors relative after:content-[''] after:absolute after:-bottom-2 after:left-0 after:w-0 after:h-[1px] after:bg-secondary after:transition-all hover:after:w-full"
+          >About</a
+        >
+        <a
+          href="contact.html"
+          class="text-xs uppercase tracking-[0.2em] text-primary/60 hover:text-secondary transition-colors relative after:content-[''] after:absolute after:-bottom-2 after:left-0 after:w-0 after:h-[1px] after:bg-secondary after:transition-all hover:after:w-full"
+          >Contact</a
+        >
+
+        <a
+          href="contact.html"
+          class="px-8 py-3 bg-primary text-white text-xs uppercase tracking-widest hover:bg-secondary transition-all duration-500 shadow-lg hover:shadow-secondary/30"
+          >Book Now</a
+        >
+      </div>
+
+      <button
+        id="mobile-menu-btn"
+        class="md:hidden text-primary relative z-50 w-8 h-8 flex items-center justify-center"
+      ></button>
+    </nav>
+
+    <!-- Mobile Menu Overlay -->
+    <div
+      id="mobile-menu"
+      class="fixed inset-0 z-40 bg-white/95 backdrop-blur-xl transform translate-x-full transition-transform duration-500 md:hidden flex flex-col justify-center items-center gap-8 hidden"
+    >
+      <a
+        href="index.html"
+        class="text-2xl font-serif text-primary hover:text-secondary transition-colors"
+        >Home</a
+      >
+      <a
+        href="about.html"
+        class="text-2xl font-serif text-primary hover:text-secondary transition-colors"
+        >About</a
+      >
+      <a
+        href="contact.html"
+        class="text-2xl font-serif text-primary hover:text-secondary transition-colors"
+        >Contact</a
+      >
+      <a
+        href="contact.html"
+        class="px-10 py-4 bg-primary text-white text-sm uppercase tracking-widest hover:bg-secondary transition-all shadow-xl"
+        >Book Now</a
+      >
+    </div>
+
+    <!-- Header -->
+    <section class="pt-48 pb-24 px-6 md:px-12 text-center">
+      <div class="max-w-4xl mx-auto reveal">
+        <span
+          class="text-secondary text-xs uppercase tracking-[0.3em] mb-8 block"
+          >Our Lineage</span
+        >
+        <h1
+          class="font-serif text-6xl md:text-8xl text-primary mb-8 font-light"
+        >
+          Generations <br /><span class="italic text-secondary"
+            >of Wisdom.</span
+          >
+        </h1>
+        <p
+          class="text-xl text-primary/70 font-light leading-relaxed max-w-2xl mx-auto"
+        >
+          Tracing the path from the ancient manuscripts of Kashmir to the modern
+          clinical practice of Dr. Rafia Hassan.
+        </p>
+      </div>
+    </section>
+
+    <!-- Story Content -->
+    <section class="py-24 px-6 md:px-12 bg-white">
+      <div class="max-w-6xl mx-auto">
+        <div class="grid md:grid-cols-2 gap-20 items-center">
+          <div
+            class="space-y-10 reveal text-lg font-light leading-loose text-primary/80"
+          >
+            <p>
+              The story of KashurVeda begins not in a clinic, but in the hush of
+              the Himalayan cedar forests. It is here that Dr. Rafia Hassan
+              first learned to listen—to the wind, to the water, and to the
+              pulse of the earth.
+            </p>
+            <p>
+              With over 15 years of rigorous clinical experience, Dr. Rafia has
+              synthesized these elemental truths with the structured protocols
+              of classical Ayurveda.
+            </p>
+            <p>
+              Her mission is simple yet radical: to offer a space of pure,
+              unhurried healing in a world addicted to speed.
+            </p>
+          </div>
+          <div class="relative reveal delay-200">
+            <div class="aspect-[3/4] overflow-hidden rounded-sm">
+              <img
+                src="about_heritage_final.png"
+                alt="Ancient Ayurvedic Scrolls and Tools"
+                class="w-full h-full object-cover grayscale hover:grayscale-0 transition-all duration-1000"
+              />
+            </div>
+            <div
+              class="absolute -bottom-10 -left-10 bg-surface p-10 shadow-2xl max-w-xs border border-accent"
+            >
+              <span class="text-secondary text-5xl font-serif block mb-2 italic"
+                >5+</span
+              >
+              <span class="text-xs uppercase tracking-widest text-primary"
+                >Years of Excellence</span
+              >
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer
+      class="bg-dark text-white pt-32 pb-12 px-6 md:px-12 border-t border-white/5"
+    >
+      <div class="max-w-7xl mx-auto grid md:grid-cols-12 gap-12 mb-20">
+        <div class="md:col-span-4">
+          <a href="#" class="font-serif text-3xl tracking-wider block mb-8"
+            >KashurVeda</a
+          >
+          <p class="text-white/40 text-sm leading-loose max-w-xs">
+            A sanctuary for the soul in the Himalayas. Restoring balance through
+            the timeless science of life.
+          </p>
+        </div>
+        <div class="md:col-span-2 md:col-start-7">
+          <h4
+            class="text-xs font-bold uppercase tracking-widest text-secondary mb-8"
+          >
+            Explore
+          </h4>
+          <ul class="space-y-4 text-sm text-white/60">
+            <li>
+              <a href="#" class="hover:text-white transition-colors"
+                >Our Story</a
+              >
+            </li>
+            <li>
+              <a href="#" class="hover:text-white transition-colors"
+                >Treatments</a
+              >
+            </li>
+          </ul>
+        </div>
+      </div>
+      <div
+        class="max-w-7xl mx-auto pt-8 border-t border-white/5 text-xs text-white/30 uppercase tracking-widest"
+      >
+        <p>&copy; 2026 KashurVeda Sanctum.</p>
+      </div>
+    </footer>
+
+    <script src="main.js"></script>
+    <script>
+      lucide.createIcons();
+      document.addEventListener("DOMContentLoaded", () => {
+        const observer = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                entry.target.classList.add("active");
+              }
+            });
+          },
+          { threshold: 0.1 },
+        );
+        document
+          .querySelectorAll(".reveal")
+          .forEach((el) => observer.observe(el));
+      });
+    </script>
+  </body>
+</html>
